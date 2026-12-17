@@ -32,29 +32,59 @@ void addTeam(void)
     n++;
     printf("Team added.\n");
 }
-/* Function 2: enter a match result (winner gets 2 points) */
+/* Function 2: enter a match result between two teams
+   (winner gets 2 points, a draw gives 1 point to each team) */
 void enterResult(void)
 {
-    int i, sno;
-    if (n == 0) {
-        printf("No teams added yet.\n");
+    int i, a, b, res;
+    if (n < 2) {
+        printf("At least 2 teams are needed to enter a match.\n");
         return;
     }
     for (i = 0; i < n; i++) {
         printf("%d. %s\n", i + 1, team[i].name);
     }
-    printf("Enter S.No. of winning team: ");
-    if (scanf("%d", &sno) != 1) {
+    printf("Enter S.No. of team 1: ");
+    if (scanf("%d", &a) != 1) {
         while (getchar() != '\n');
         printf("Invalid input.\n");
         return;
     }
-    if (sno < 1 || sno > n) {
+    printf("Enter S.No. of team 2: ");
+    if (scanf("%d", &b) != 1) {
+        while (getchar() != '\n');
+        printf("Invalid input.\n");
+        return;
+    }
+    if (a < 1 || a > n || b < 1 || b > n) {
         printf("Invalid S.No.\n");
         return;
     }
-    team[sno - 1].points += 2;
-    printf("%s wins: 2 points added.\n", team[sno - 1].name);
+    /* reject the same team chosen as both teams */
+    if (a == b) {
+        printf("A team cannot play against itself.\n");
+        return;
+    }
+    printf("1. %s wins\n2. %s wins\n3. Draw\n", team[a - 1].name, team[b - 1].name);
+    printf("Enter result: ");
+    if (scanf("%d", &res) != 1) {
+        while (getchar() != '\n');
+        printf("Invalid input.\n");
+        return;
+    }
+    if (res == 1) {
+        team[a - 1].points += 2;
+        printf("%s wins: 2 points added.\n", team[a - 1].name);
+    } else if (res == 2) {
+        team[b - 1].points += 2;
+        printf("%s wins: 2 points added.\n", team[b - 1].name);
+    } else if (res == 3) {
+        team[a - 1].points += 1;
+        team[b - 1].points += 1;
+        printf("Draw: 1 point added to each team.\n");
+    } else {
+        printf("Invalid result choice.\n");
+    }
 }
 /* Function 3: view points table, highest points first */
 void viewTable(void)
